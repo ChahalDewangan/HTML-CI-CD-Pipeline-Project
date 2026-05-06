@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps Portfolio | CI/CD Project</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    header h1 { font-size: 1.5rem; color: #00d4ff; }
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #00d4ff; }
+    .hero {
+      text-align: center;
+      padding: 80px 20px 40px;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      background: linear-gradient(to right, #00d4ff, #7b2ff7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+    .hero p { font-size: 1.2rem; color: #aaa; max-width: 600px; margin: 0 auto 30px; }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(to right, #00d4ff, #7b2ff7);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin: 5px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .pipeline-section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .pipeline-section h3 {
+      font-size: 1.8rem;
+      color: #00d4ff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .pipeline-flow {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .stage {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      width: 140px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stage:hover {
+      transform: translateY(-5px);
+      border-color: #00d4ff;
+    }
+    .stage .icon { font-size: 2rem; margin-bottom: 8px; }
+    .stage .label { font-size: 0.85rem; color: #ccc; }
+    .arrow { font-size: 1.5rem; color: #7b2ff7; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 30px;
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h4 { font-size: 1.2rem; color: #00d4ff; margin-bottom: 10px; }
+    .card p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
+    .tech-stack {
+      text-align: center;
+      padding: 40px 20px 60px;
+    }
+    .tech-stack h3 { color: #00d4ff; font-size: 1.8rem; margin-bottom: 25px; }
+    .tech-icons { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .tech-pill {
+      background: rgba(123,47,247,0.2);
+      border: 1px solid rgba(123,47,247,0.5);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      color: #ddd;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚀 DevOps CI/CD Project</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Pipeline</a>
+      <a href="#">Docs</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Automated CI/CD Pipeline</h2>
+    <p>A production-style DevOps pipeline using Jenkins, Docker &amp; GitHub — built for real-world deployment automation.</p>
+    <span class="badge">✅ Build Passing</span>
+    <span class="badge">🐳 Dockerized</span>
+    <span class="badge">⚡ Auto Deploy</span>
+  </section>
+
+  <section class="pipeline-section">
+    <h3>🔄 Pipeline Stages</h3>
+    <div class="pipeline-flow">
+      <div class="stage">
+        <div class="icon">💻</div>
+        <div class="label">Code Push<br/>GitHub</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <div class="icon">🔔</div>
+        <div class="label">Webhook<br/>Trigger</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <div class="icon">🏗️</div>
+        <div class="label">Jenkins<br/>Build</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <div class="icon">🐳</div>
+        <div class="label">Docker<br/>Image</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <div class="icon">📦</div>
+        <div class="label">Push to<br/>DockerHub</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <div class="icon">🚀</div>
+        <div class="label">Deploy<br/>Container</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <h4>🔧 Jenkins Automation</h4>
+      <p>Jenkins reads the Jenkinsfile from GitHub, runs each pipeline stage — from code checkout to container deployment — automatically on every push.</p>
+    </div>
+    <div class="card">
+      <h4>🐳 Docker Containerization</h4>
+      <p>The HTML app is packaged into a lightweight Nginx Docker image, ensuring it runs identically across all environments — dev, staging, and production.</p>
+    </div>
+    <div class="card">
+      <h4>🔗 GitHub Webhooks</h4>
+      <p>A GitHub webhook triggers the Jenkins pipeline automatically on every code push — no manual intervention needed. True Continuous Integration.</p>
+    </div>
+    <div class="card">
+      <h4>📦 DockerHub Registry</h4>
+      <p>Built Docker images are pushed to DockerHub with versioned tags, enabling rollback, traceability, and pull-based deployments anywhere.</p>
+    </div>
+  </div>
+
+  <section class="tech-stack">
+    <h3>🛠 Tech Stack</h3>
+    <div class="tech-icons">
+      <span class="tech-pill">Jenkins</span>
+      <span class="tech-pill">Docker</span>
+      <span class="tech-pill">GitHub</span>
+      <span class="tech-pill">Nginx</span>
+      <span class="tech-pill">DockerHub</span>
+      <span class="tech-pill">Linux (Ubuntu)</span>
+      <span class="tech-pill">Groovy (Jenkinsfile)</span>
+      <span class="tech-pill">Bash Scripts</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Deployed via Jenkins CI/CD Pipeline | Build #<strong>AUTO</strong> | &copy; 2025 DevOps Project</p>
+  </footer>
+
+</body>
+</html>
